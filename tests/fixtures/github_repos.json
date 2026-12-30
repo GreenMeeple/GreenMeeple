@@ -1,0 +1,66 @@
+[
+  {
+    "name": "LLM-App-Automation",
+    "html_url": "https://github.com/GreenMeeple/LLM-App-Automation",
+    "description": "Python-based automation tool for LLM-powered apps using uiautomator2.",
+    "language": "Python",
+    "stargazers_count": 1,
+    "homepage": ""
+  },
+  {
+    "name": "LLM-App-AppCrawler",
+    "html_url": "https://github.com/GreenMeeple/LLM-App-AppCrawler",
+    "description": "Collects AI & LLM app metadata from Apple App Store and Google Play Store.",
+    "language": "Python",
+    "stargazers_count": 0,
+    "homepage": ""
+  },
+  {
+    "name": "MensaarLecker",
+    "html_url": "https://github.com/GreenMeeple/MensaarLecker",
+    "description": "Automated scraper | static website for Saarbrücken Mensa.",
+    "language": "HTML",
+    "stargazers_count": 2,
+    "homepage": "https://greenmeeple.github.io/MensaarLecker/"
+  },
+  {
+    "name": "uds-fahrplan",
+    "html_url": "https://github.com/GreenMeeple/uds-fahrplan",
+    "description": "Lightweight Telegram bot for Saarland University public transport.",
+    "language": "Python",
+    "stargazers_count": 0,
+    "homepage": "https://t.me/udsfahrbot"
+  },
+  {
+    "name": "hafas-bitmask-calculator",
+    "html_url": "https://github.com/GreenMeeple/hafas-bitmask-calculator",
+    "description": "Web tool to decode and encode HAFAS API bitmasks.",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "homepage": "https://greenmeeple.github.io/hafas-bitmask-calculator/"
+  },
+  {
+    "name": "hexo-zhruby",
+    "html_url": "https://github.com/GreenMeeple/hexo-zhruby",
+    "description": "Hexo Tag Plugin for html tag <ruby> with Jyutping, Zhuyin, and Pinyin.",
+    "language": "JavaScript",
+    "stargazers_count": 3,
+    "homepage": ""
+  },
+  {
+    "name": "Azul_Test",
+    "html_url": "https://github.com/GreenMeeple/Azul_Test",
+    "description": "Digital adaptation of the board game Azul by Michael Kiesling.",
+    "language": "Lua",
+    "stargazers_count": 0,
+    "homepage": "https://greenmeeple.github.io/Azul_Test/"
+  },
+  {
+    "name": "SealLoverBtn",
+    "html_url": "https://github.com/GreenMeeple/SealLoverBtn",
+    "description": null,
+    "language": "HTML",
+    "stargazers_count": 0,
+    "homepage": "https://greenmeeple.github.io/SealLoverBtn/"
+  }
+]

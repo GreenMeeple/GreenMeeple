@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>GreenMeeple</title>
+    <link>https://greenmeeple.vercel.app//</link>
+    <item>
+      <title><![CDATA[[數據結構與算法] 10.2 Depth First Search - AlgoDat]]></title>
+      <link>https://greenmeeple.vercel.app//article/algodat-ch10-2</link>
+      <pubDate>Mon, 22 Dec 2025 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[勃根地城堡 從入門到入土（1）— 行動的價值]]></title>
+      <link>https://greenmeeple.vercel.app//article/CoB-1</link>
+      <pubDate>Wed, 22 Apr 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[勃根地城堡 從入門到入土（0）— 前導]]></title>
+      <link>https://greenmeeple.vercel.app//article/CoB-0</link>
+      <pubDate>Tue, 21 Apr 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
