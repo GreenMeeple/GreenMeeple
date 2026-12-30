@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - revamp
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-test:
+    name: Lint, test, and validate workflows
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+
+      - name: Install dependencies and test tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pytest ruff pyyaml
+
+      - name: Lint with ruff
+        run: ruff check .
+
+      - name: Validate workflow YAML files
+        run: |
+          python -c "
+          import pathlib, yaml
+          for p in sorted(pathlib.Path('.github/workflows').glob('*.yml')):
+              data = yaml.safe_load(p.read_text(encoding='utf-8'))
+              assert isinstance(data, dict) and 'jobs' in data, f'Invalid workflow: {p}'
+              print(f'OK: {p}')
+          "
+
+      - name: Run unit tests
+        run: pytest -v
+
+      - name: Verify README markers offline
+        run: python generateReadme.py --offline --check

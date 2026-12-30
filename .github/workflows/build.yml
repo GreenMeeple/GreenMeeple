@@ -1,44 +1,55 @@
-# This is a basic workflow to help you get started with Actions
+name: Update Profile README
 
-name: build-readme
-
-# Controls when the action will run. Triggers the workflow on push or pull request
-# events but only for the master branch
-on:   # 触发时机
+on:
   push:
-    branches: [ master ]  # master有更新
+    branches:
+      - main
+    paths:
+      - "generateReadme.py"
+      - "requirements.txt"
+      - ".github/workflows/build.yml"
   schedule:
-    - cron:  '0 */6 * * *'  # 每6小时运行一次
+    - cron: "0 */6 * * *"
   workflow_dispatch:
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile-readme
+  cancel-in-progress: false
+
 jobs:
-  # This workflow contains a single job called "build"
-  build:
-    # The type of runner that the job will run on
-    runs-on: ubuntu-latest   # 使用最新版ubuntu镜像 
+  update-readme:
+    name: Refresh README sections
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    # Steps represent a sequence of tasks that will be executed as part of the job
-    steps: 
-    # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-    - uses: actions/checkout@v2  
-      
-    - name: Setup Python  # 安装python环境 
-      uses: actions/setup-python@v2
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
 
-    - name: Install Python dependencies  # 安装python爬虫依赖包
-      run: python -m pip install urllib3 lxml
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
 
-    - name: Run python   # 生成新的README.md文件 
-      run: python generateReadme.py
+      - name: Update README.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python generateReadme.py
 
-    - name: Record time  
-      run: echo `date` > date.log
-
-    - name: Commit and push if changed   # 将README.md更新到仓库
-      run: |
-        git diff 
-        git config --global user.name "github-actions[bot]"
-        git config --global user.email "github-actions[bot]@users.noreply.github.com"
-        git add -A
-        git commit -m "Updated Readme" || exit 
-        git push -f 
+      - name: Commit and push if README.md changed
+        run: |
+          if git diff --quiet README.md; then
+            echo "README.md is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "chore(readme): update featured projects and latest blog posts"
+          git push
