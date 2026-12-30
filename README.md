@@ -16,11 +16,6 @@
 <td valign="top" width="33%">
 
 ### Personal Blog
-- [python-telegram-bot development experience and notes](https://greenmeeple.github.io/python/tgbot/)
-- [UdS Fahrplan Bot](https://greenmeeple.github.io/projects/udsfahrplan-bot/)
-- [🍽 🥨 MensaarLecker -- A beloved tool to find out Mensa Ladies' favourite menu using Selenium🥨 🍽](https://greenmeeple.github.io/projects/mensaar/)
-- [MensaarLecker Development Log (3) -- Telegram Bot Deployment and Integration](https://greenmeeple.github.io/projects/mensaar-log3/)
-- [UdS Fahrplan Bot Development Log (5) -- Explanations on bot sessions and requests](https://greenmeeple.github.io/projects/udsfahrplan-log5/)
 - [More Posts](https://greenmeeple.github.io/)
 
 </td>
