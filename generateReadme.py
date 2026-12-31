@@ -100,10 +100,11 @@ FEATURED_PROJECTS: tuple[ProjectSpec, ...] = (
     ProjectSpec(
         repo="MensaarLecker",
         fallback_description=(
-            "Automated Saarbrücken Mensa menu scraper and static analytics website "
-            "powered by Python, Selenium, Google Sheets, and GitHub Actions."
+            "Multi-campus Saarland Mensa web app, French Fries analytics tracker, "
+            "and Telegram bot (@Mensaar_Bot) powered by the mensaar.de JSON API "
+            "and GitHub Actions."
         ),
-        stack_override="Python · HTML",
+        stack_override="Python · HTML · JS",
         links=(
             ("Live Demo", "https://greenmeeple.github.io/MensaarLecker/"),
             ("@Mensaar_Bot", "https://t.me/Mensaar_Bot"),
@@ -112,18 +113,19 @@ FEATURED_PROJECTS: tuple[ProjectSpec, ...] = (
     ProjectSpec(
         repo="uds-fahrplan",
         fallback_description=(
-            "Lightweight Telegram bot for Saarland University students offering fast "
-            "SaarVV & HAFAS public transport departures and trip planning."
+            "Bilingual (EN/DE) Saarland University Telegram transit bot offering "
+            "live SaarVV & Luxembourg departures, trip planning, GPS nearest stops, "
+            "and inline search."
         ),
         links=(("@udsfahrbot", "https://t.me/udsfahrbot"),),
     ),
     ProjectSpec(
         repo="hafas-bitmask-calculator",
         fallback_description=(
-            "Interactive web tool to decode and encode transit product bitmasks "
-            "used by the HAFAS API."
+            "44-operator HAFAS product bitmask workbench with multi-base inputs, "
+            "interactive bit ruler, API code snippets, and cross-profile comparator."
         ),
-        stack_override="React · JavaScript",
+        stack_override="React · Vite · JS",
         links=(("Live Demo", "https://greenmeeple.github.io/hafas-bitmask-calculator/"),),
     ),
     ProjectSpec(
@@ -146,9 +148,10 @@ FEATURED_PROJECTS: tuple[ProjectSpec, ...] = (
     ProjectSpec(
         repo="SealLoverBtn",
         fallback_description=(
-            "Interactive mini web app serving a fresh seal photo on every scratch."
+            "Arctic Seal Sanctuary — scratch Nico's belly to rescue real seals into "
+            "the community Sealtabase and bonk imposters."
         ),
-        stack_override="HTML · Python",
+        stack_override="Flask · PostgreSQL · JS",
         links=(("Live Demo", "https://greenmeeple.github.io/SealLoverBtn/"),),
     ),
 )

@@ -133,7 +133,10 @@ def test_render_projects_section_enriches_stars_escapes_markdown_and_uses_fallba
     assert "[**Azul\\_Test**](https://github.com/GreenMeeple/Azul_Test)" in rendered
 
     # Null GitHub description falls back cleanly to curated description
-    assert "Interactive mini web app serving a fresh seal photo on every scratch." in rendered
+    assert (
+        "Arctic Seal Sanctuary — scratch Nico's belly to rescue real seals into "
+        "the community Sealtabase and bonk imposters."
+    ) in rendered
 
     # Curated live links (demos, Telegram bots, npm) are present
     assert "[Live Demo](https://greenmeeple.github.io/MensaarLecker/)" in rendered
